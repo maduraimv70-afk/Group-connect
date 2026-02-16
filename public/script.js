@@ -44,15 +44,19 @@ navigator.mediaDevices.getUserMedia({ video: true, audio: true })
     .then(() => socket.emit("offer", peerConnection.localDescription));
 });
 
-socket.on("offer", offer => {
-    peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
-    peerConnection.createAnswer()
-    .then(answer => peerConnection.setLocalDescription(answer))
-    .then(() => socket.emit("answer", peerConnection.localDescription));
+socket.on("offer", async offer => {
+
+    await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
+
+    const answer = await peerConnection.createAnswer();
+    await peerConnection.setLocalDescription(answer);
+
+    socket.emit("answer", answer);
+
 });
 
-socket.on("answer", answer => {
-    peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+socket.on("answer", async answer => {
+    await peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
 });
 
 socket.on("candidate", candidate => {
@@ -103,3 +107,13 @@ function showLocation(lat, lon) {
         }
     );
 }
+
+
+socket.on("user-connected", async () => {
+
+    const offer = await peerConnection.createOffer();
+    await peerConnection.setLocalDescription(offer);
+
+    socket.emit("offer", offer);
+
+});
