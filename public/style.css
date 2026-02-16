@@ -1,9 +1,21 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    margin: 0;
+    padding: 10px;
+}
+
 video {
-    width: 300px;
-    border: 2px solid black;
+    width: 45%;
+    max-width: 300px;
 }
 
 #map {
-    height: 400px;
-    margin-top: 20px;
+    height: 300px;
+    width: 100%;
+}
+
+input, button {
+    padding: 8px;
+    margin: 5px;
 }

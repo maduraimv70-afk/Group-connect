@@ -1,6 +1,18 @@
 const socket = io();
+
+let roomId;
+
+$("#joinRoom").click(function () {
+    roomId = $("#roomId").val();
+    socket.emit("join-room", roomId);
+    alert("Joined Room: " + roomId);
+});
+
+
+
 let localStream;
 let peerConnection;
+
 
 const servers = {
     iceServers: [{ urls: "stun:stun.l.google.com:19302" }]

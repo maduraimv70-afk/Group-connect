@@ -3,6 +3,9 @@
 <head>
     <title>Video Chat + Location</title>
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
@@ -21,9 +24,15 @@
 </head>
 <body>
 
-<h2>Connect Venkatesh</h2>
+<h3>Join Room</h3>
+<input type="text" id="roomId" placeholder="Enter Room ID">
+<button id="joinRoom">Join Room</button>
+
+<h2>Video Chat</h2>
+
 <video id="localVideo" autoplay muted></video>
 <video id="remoteVideo" autoplay></video>
+
 <br>
 <button id="shareLocation">Share Location</button>
 
